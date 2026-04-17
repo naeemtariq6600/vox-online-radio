@@ -5,12 +5,12 @@ plugins {
 
 android {
     // don't change this namespace & compileSdk version
-    namespace 'nemosofts.voxradio'
+    namespace 'com.wlc.radioapp.layyahfm'
     compileSdk 36
 
     defaultConfig {
         // change this applicationId & versionName & versionCode to your own values
-        applicationId "androidx.vox.radio.app"
+        applicationId "com.wlc.radioapp.layyahfm"
         minSdk 23
         targetSdk 36
         versionCode 16

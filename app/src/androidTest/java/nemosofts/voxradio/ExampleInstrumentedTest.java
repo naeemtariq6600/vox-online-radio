@@ -1,4 +1,4 @@
-package nemosofts.voxradio;
+package com.wlc.radioapp.layyahfm;
 
 import android.content.Context;
 
@@ -21,6 +21,6 @@ public class ExampleInstrumentedTest {
     public void useAppContext() {
         // Context of the app under test.
         Context appContext = InstrumentationRegistry.getInstrumentation().getTargetContext();
-        assertEquals("nemosofts.demo", appContext.getPackageName());
+        assertEquals("radioapp.demo", appContext.getPackageName());
     }
 }
