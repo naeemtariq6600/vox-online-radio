@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:id="@+id/bg_page"
+    tools:context=".activity.DriveModeActivity">
+
+    <ImageView
+        android:id="@+id/iv_drive_mode"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@string/todo"
+        android:scaleType="centerCrop"
+        android:src="@drawable/material_design_default" />
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <View
+            android:id="@+id/view_1"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="2"
+            android:background="@drawable/bg_drive_mode_top" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <View
+            android:id="@+id/view_2"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="2"
+            android:background="@drawable/bg_drive_mode_bottom" />
+
+    </LinearLayout>
+
+    <androidx.nemosofts.material.SnowfallView
+        android:visibility="gone"
+        android:id="@+id/drive_snow_fall"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:snowflakesNum="50"
+        app:snowflakeSpeedMax="2" />
+
+    <RelativeLayout
+        android:layout_marginTop="@dimen/_15sdp"
+        android:padding="@dimen/_15sdp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <ImageView
+            android:id="@+id/iv_drive_mode_close"
+            android:layout_alignParentStart="true"
+            android:layout_width="@dimen/_50sdp"
+            android:layout_height="@dimen/_50sdp"
+            android:padding="@dimen/_10sdp"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="@drawable/bar_selector_white"
+            android:src="@drawable/ic_close_white"
+            android:contentDescription="@string/todo"
+            app:tint="?nsWhite" />
+
+        <ImageView
+            android:layout_centerHorizontal="true"
+            android:layout_width="@dimen/_50sdp"
+            android:layout_height="@dimen/_50sdp"
+            android:padding="@dimen/_10sdp"
+            android:src="@drawable/ic_roadster"
+            android:contentDescription="@string/todo"
+            app:tint="?nsWhite" />
+
+        <ImageView
+            android:id="@+id/iv_drive_mode_fav"
+            android:layout_alignParentEnd="true"
+            android:layout_width="@dimen/_50sdp"
+            android:layout_height="@dimen/_50sdp"
+            android:padding="@dimen/_10sdp"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="@drawable/bar_selector_white"
+            android:src="@drawable/ic_heart_line"
+            android:contentDescription="@string/todo"
+            app:tint="?nsWhite" />
+
+    </RelativeLayout>
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <RelativeLayout
+            android:layout_marginTop="@dimen/_100sdp"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="2">
+
+            <androidx.nemosofts.material.ImageViewRound
+                android:padding="@dimen/_10sdp"
+                android:id="@+id/iv_drive_mode_add"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_centerInParent="true"
+                android:src="@drawable/logo"
+                app:irv_corner_radius="@dimen/_5sdp" />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:padding="@dimen/_15sdp"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="2">
+
+            <TextView
+                android:id="@+id/tv_title_drive_mode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:padding="@dimen/_15sdp"
+                android:text="@string/app_name"
+                android:textAlignment="center"
+                android:textColor="?nsWhite"
+                android:textSize="@dimen/_20ssp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:id="@+id/ll_player"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+               android:layout_alignParentBottom="true"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal"
+                android:padding="20dp"
+                tools:ignore="UselessParent">
+
+                <ImageView
+                    android:id="@+id/iv_music_previous"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/_50sdp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bar_selector_white"
+                    android:clickable="true"
+                    android:contentDescription="@string/todo"
+                    android:focusable="true"
+                    android:src="@drawable/ic_skip_previous"
+                    app:tint="?nsWhite" />
+
+                <ProgressBar
+                    android:id="@+id/pb_music_loading"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/_50sdp"
+                    android:layout_weight="1"
+                    android:indeterminate="true"
+                    android:theme="@style/CircularProgressWhite"
+                    android:visibility="gone" />
+
+                <ImageView
+                    android:id="@+id/iv_music_play"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/_50sdp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bar_selector_white"
+                    android:clickable="true"
+                    android:contentDescription="@string/todo"
+                    android:focusable="true"
+                    android:src="@drawable/ic_play"
+                    app:tint="?nsWhite" />
+
+                <ImageView
+                    android:id="@+id/iv_music_next"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/_50sdp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bar_selector_white"
+                    android:clickable="true"
+                    android:contentDescription="@string/todo"
+                    android:focusable="true"
+                    android:src="@drawable/ic_skip_next"
+                    app:tint="?nsWhite" />
+
+            </LinearLayout>
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:layout_marginBottom="@dimen/_30sdp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <com.nemosofts.swipebutton.SwipeButton
+                android:id="@+id/swipe_btn"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_25sdp"
+                android:layout_marginEnd="@dimen/_25sdp"
+                app:inner_text="Slide to Unlock"
+                app:inner_text_color="#FFFFFF"
+                app:inner_text_size="16sp"
+                app:inner_text_top_padding="18dp"
+                app:inner_text_bottom_padding="18dp"
+                app:inner_text_background="@drawable/shape_rounded_new"
+                app:button_image_height="60dp"
+                app:button_image_width="100dp"
+                app:button_image_disabled="@drawable/ic_lock_open"
+                app:button_image_enabled="@drawable/ic_lock"
+                app:button_left_padding="20dp"
+                app:button_right_padding="20dp"
+                app:button_top_padding="20dp"
+                app:button_bottom_padding="20dp"
+                app:button_background="@drawable/shape_button_new"
+                app:initial_state="disabled"
+                app:has_activate_state="true" />
+
+        </RelativeLayout>
+
+    </LinearLayout>
+
+</RelativeLayout>

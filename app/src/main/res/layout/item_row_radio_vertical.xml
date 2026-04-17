@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="?nsBackground">
+
+    <RelativeLayout
+        android:id="@+id/rl_radio_list"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_65sdp">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="?attr/selectableItemBackground"  />
+
+        <TextView
+            android:visibility="gone"
+            android:id="@+id/tv_number"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_centerVertical="true"
+            android:text="01"
+            android:textStyle="bold"
+            android:textColor="?nsTitle"
+            android:textSize="@dimen/_20ssp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <RelativeLayout
+            android:id="@+id/rl_radio_img"
+            android:layout_width="@dimen/_60sdp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_toEndOf="@+id/tv_number"
+            android:paddingTop="@dimen/_1sdp"
+            android:paddingBottom="@dimen/_1sdp">
+
+            <androidx.nemosofts.material.ImageViewRound
+                android:id="@+id/iv_radio_list"
+                android:layout_width="@dimen/_52sdp"
+                android:layout_height="@dimen/_50sdp"
+                android:layout_centerInParent="true"
+                android:layout_marginStart="@dimen/_3sdp"
+                android:layout_marginTop="@dimen/_3sdp"
+                android:layout_marginEnd="@dimen/_3sdp"
+                android:layout_marginBottom="@dimen/_3sdp"
+                android:contentDescription="@string/todo"
+                android:scaleType="fitXY"
+                android:src="@drawable/logo"
+                app:irv_border_color="?nsBorder"
+                app:irv_border_width="@dimen/_1sdp"
+                app:irv_corner_radius="@dimen/_3sdp" />
+
+            <androidx.nemosofts.material.EqualizerView
+                android:id="@+id/equalizer_radio_list"
+                android:layout_width="@dimen/_15sdp"
+                android:layout_height="@dimen/_15sdp"
+                android:layout_centerInParent="true"
+                android:layout_gravity="center"
+                android:visibility="invisible"
+                app:animDuration="3000"
+                app:foregroundColor="?colorAccent" />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:layout_toStartOf="@+id/iv_radio_fav_list"
+            android:layout_toEndOf="@+id/rl_radio_img"
+            android:paddingStart="@dimen/_5sdp"
+            android:paddingEnd="@dimen/_5sdp">
+
+            <TextView
+                android:id="@+id/tv_radio_list_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/app_name"
+                android:textAlignment="viewStart"
+                android:textColor="?nsTitle"
+                android:textSize="@dimen/_10ssp" />
+
+            <TextView
+                android:id="@+id/tv_radio_list_cat"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/tv_radio_list_name"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:paddingStart="1dp"
+                android:paddingEnd="1dp"
+                android:text="@string/app_name"
+                android:textAlignment="viewStart"
+                android:textColor="?nsTitleSub"
+                android:textSize="@dimen/_8ssp" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/tv_radio_list_cat"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:textSize="@dimen/_10ssp"
+                    android:id="@+id/tv_radio_list_premium"
+                    android:text="Premium"
+                    android:paddingStart="@dimen/_3sdp"
+                    android:paddingEnd="@dimen/_3sdp"
+                    android:paddingBottom="@dimen/_1sdp"
+                    android:textColor="@color/white"
+                    android:background="@drawable/bg_pre"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/_2sdp"
+                    tools:ignore="HardcodedText" />
+
+                <RatingBar
+                    android:id="@+id/rb_radio_list"
+                    style="@style/ratingBarWhite"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:max="5"
+                    android:numStars="5" />
+
+                <TextView
+                    android:id="@+id/tv_radio_list_avg_rate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:background="@drawable/btn_danger"
+                    android:backgroundTint="?nsPrimarySub"
+                    android:gravity="center"
+                    android:paddingStart="@dimen/_3sdp"
+                    android:paddingEnd="@dimen/_3sdp"
+                    android:text="32"
+                    android:textColor="#fff"
+                    android:textSize="@dimen/_8ssp"
+                    tools:ignore="HardcodedText" />
+
+                <ImageView
+                    android:layout_width="@dimen/_10sdp"
+                    android:layout_height="@dimen/_10sdp"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:contentDescription="@string/todo"
+                    android:src="@drawable/ic_view"
+                    app:tint="#FF9800" />
+
+                <TextView
+                    android:id="@+id/tv_radio_list_views"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_1sdp"
+                    android:gravity="center"
+                    android:text="25"
+                    android:textColor="?nsTitleSub"
+                    android:textSize="@dimen/_9ssp"
+                    tools:ignore="HardcodedText" />
+
+            </LinearLayout>
+
+        </RelativeLayout>
+
+        <ImageView
+            android:id="@+id/iv_radio_fav_list"
+            android:layout_width="@dimen/_30sdp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="@dimen/_5sdp"
+            android:layout_toStartOf="@+id/iv_list_option"
+            android:src="@drawable/ic_bookmark2"
+            android:padding="@dimen/_5sdp"
+            android:contentDescription="@string/todo"/>
+
+        <ImageView
+            android:id="@+id/iv_list_option"
+            android:layout_width="@dimen/_30sdp"
+            android:layout_height="match_parent"
+            android:layout_alignParentEnd="true"
+            android:background="@drawable/bar_selector"
+            android:src="@drawable/ic_more"
+            app:tint="?nsBackgroundDark"
+            android:contentDescription="@string/todo"/>
+
+    </RelativeLayout>
+
+    <View
+        android:background="?nsBorder"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_1sdp"/>
+
+    <RelativeLayout
+        android:id="@+id/rl_native_ad"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?nsBackground"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:layout_marginBottom="@dimen/_5sdp"
+        android:visibility="gone"/>
+
+</LinearLayout>

@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/bg_page"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?nsBackground"
+    tools:context=".activity.SuggestionActivity">
+
+    <!-- Toolbar -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="?nsBackground"
+        app:title="@string/suggestion"
+        app:titleCentered="false"
+        app:titleTextColor="?nsBackgroundDark"
+        app:navigationIcon="@drawable/ic_close"
+        app:navigationIconTint="?nsBackgroundDark" />
+
+    <!-- Scrollable content -->
+    <ScrollView
+        android:id="@+id/scroll_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/ll_bottom"
+        android:layout_below="@id/toolbar"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/_15sdp"
+            android:gravity="center">
+
+            <!-- Left side: Inputs -->
+            <LinearLayout
+                android:id="@+id/left_inputs"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:layout_marginEnd="@dimen/_10sdp">
+
+                <androidx.appcompat.widget.AppCompatEditText
+                    android:id="@+id/et_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/enter_your_title"
+                    android:inputType="text"
+                    android:padding="@dimen/_10sdp"
+                    android:textColor="?nsTitle"
+                    android:textColorHint="?nsTitleSub"
+                    android:textSize="@dimen/_13ssp"
+                    android:background="@drawable/bg_edit_text_login"
+                    android:imeOptions="actionNext"
+                    android:importantForAutofill="no" />
+
+                <androidx.appcompat.widget.AppCompatEditText
+                    android:id="@+id/et_description"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/enter_description"
+                    android:gravity="top"
+                    android:minLines="6"
+                    android:maxLines="12"
+                    android:padding="@dimen/_10sdp"
+                    android:textColor="?nsTitle"
+                    android:textColorHint="?nsTitleSub"
+                    android:textSize="@dimen/_13ssp"
+                    android:background="@drawable/bg_edit_text_login"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:importantForAutofill="no"
+                    tools:ignore="Autofill,TextFields" />
+
+            </LinearLayout>
+
+            <!-- Right side: Image selector -->
+            <LinearLayout
+                android:id="@+id/right_image_select"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:padding="@dimen/_10sdp"
+                android:background="@drawable/bg_edit_text_login">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/select_image"
+                    android:textColor="?nsTitle"
+                    android:textSize="@dimen/_14ssp"
+                    android:layout_marginBottom="@dimen/_10sdp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <androidx.nemosofts.material.ImageViewRound
+                        android:id="@+id/iv_sugg"
+                        android:layout_width="@dimen/_100sdp"
+                        android:layout_height="@dimen/_100sdp"
+                        android:src="@drawable/logo"
+                        android:scaleType="centerCrop"
+                        app:irv_corner_radius="@dimen/_5sdp"
+                        app:irv_border_color="?nsBorder" />
+
+                    <LinearLayout
+                        android:id="@+id/ll_sugg"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:orientation="horizontal"
+                        android:gravity="center"
+                        android:layout_marginStart="@dimen/_10sdp">
+
+                        <ImageView
+                            android:layout_width="@dimen/_25sdp"
+                            android:layout_height="@dimen/_25sdp"
+                            android:src="@drawable/ic_image_add"
+                            app:tint="?nsTitle"
+                            android:contentDescription="@string/todo" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/_6sdp"
+                            android:text="@string/select_image"
+                            android:textColor="?nsTitle"
+                            android:textSize="@dimen/_13ssp" />
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Bottom submit section -->
+    <LinearLayout
+        android:id="@+id/ll_bottom"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:orientation="vertical"
+        android:background="?nsBackground"
+        android:padding="@dimen/_10sdp">
+
+        <TextView
+            android:id="@+id/btn_sugg_submit"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_40sdp"
+            android:background="@drawable/btn_danger"
+            android:gravity="center"
+            android:text="@string/submit"
+            android:textColor="?nsWhite"
+            android:textSize="@dimen/_14ssp"
+            android:textStyle="bold"
+            tools:ignore="HardcodedText" />
+
+    </LinearLayout>
+
+</RelativeLayout>

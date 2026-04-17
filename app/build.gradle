@@ -1,0 +1,85 @@
+plugins {
+    id 'com.android.application'
+    id 'com.google.gms.google-services'
+}
+
+android {
+    // don't change this namespace & compileSdk version
+    namespace 'nemosofts.voxradio'
+    compileSdk 36
+
+    defaultConfig {
+        // change this applicationId & versionName & versionCode to your own values
+        applicationId "androidx.vox.radio.app"
+        minSdk 23
+        targetSdk 36
+        versionCode 16
+        versionName "16.0.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        multiDexEnabled true
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    buildTypes.each {
+        it.buildConfigField 'String', 'BASE_URL', BASE_URL
+        it.buildConfigField 'String', 'API_NAME', API_NAME
+        it.buildConfigField 'String', 'ENC_KEY', ENC_KEY
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        buildConfig = true
+        viewBinding =  true
+    }
+
+    lint {
+        disable 'OldTargetApi', 'GradleDependency', 'GradleDynamicVersion'
+    }
+    packaging {
+        resources {
+            excludes += [
+                    "META-INF/versions/9/OSGI-INF/MANIFEST.MF"
+            ]
+        }
+    }
+}
+
+configurations.configureEach {
+    exclude group: "com.android.support"
+}
+
+dependencies {
+    implementation libs.bundles.nemosofts
+    implementation libs.bundles.network.security
+    implementation libs.bundles.google
+    implementation(platform(libs.firebase.bom))
+    implementation libs.oneSignal
+    implementation libs.scytale
+    implementation libs.pageindicatorview
+    implementation libs.slidinguppanel
+    implementation libs.swipe.btn
+    implementation libs.eventbus
+    implementation libs.number.picker
+    implementation libs.williamchart
+    implementation libs.verticalseekbar
+    implementation libs.bundles.exoplayer
+    implementation libs.bundles.advertising
+    implementation libs.billingclient
+    implementation libs.lifecycle.process
+    implementation libs.lifecycle.runtime
+    annotationProcessor libs.lifecycle.compiler
+    testImplementation(libs.junit)
+    androidTestImplementation(libs.ext.junit)
+    androidTestImplementation(libs.espresso.core)
+}
